@@ -1,8 +1,9 @@
 """img2ppt 的命令行入口。
 
-只用三个命令就能完成一次转换：
+只用四个命令就能完成一次转换：
   convert  本地 OCR → 服务端决策 → 本地渲染（一站式）
   render   已有场景文件 → PPTX（纯本地，不联网）
+  quota    查看账户与剩余额度
   login    保存访问令牌
 
 设计原则：本地干重活（OCR、渲染），服务端只做"这页该怎么拆"的决策。
@@ -40,8 +41,10 @@ def cmd_convert(a):
             plan = cli.plan(img, ocr=ocr, scale=a.scale)
             dest = os.path.join(a.work, stem)
             scenes.append(cli.download(plan, dest, image_path=img))
+            left = plan.get("balance")
             print(f"  → {plan.get('elements', 0)} 个元素，"
-                  f"服务端耗时 {plan.get('elapsed', '?')}s", flush=True)
+                  f"服务端耗时 {plan.get('elapsed', '?')}s"
+                  + (f"，剩余额度 {left} 次" if left is not None else ""), flush=True)
     except _c.ClientError as e:
         sys.exit(f"转换失败：{e}\n"
                  "  没有网络或没有令牌时，可以改用网页版：https://img.coolla.cn")
@@ -65,6 +68,22 @@ def cmd_login(a):
     if not token:
         sys.exit("没有读到令牌")
     print("令牌已保存：", save_token(token))
+
+
+def cmd_quota(a):
+    from . import client as _c
+
+    try:
+        me = _c.PlanClient(a.api, a.token).me()
+    except _c.ClientError as e:
+        sys.exit(f"查询失败：{e}")
+    print(f"账户：{me.get('user')}")
+    if me.get("balance") is None:
+        print("服务端未开启计量（不计次）")
+        return
+    print(f"可用额度：{me['balance']} 次   已用：{me['used_total']} 次")
+    for row in me.get("usage") or []:
+        print(f"  {row.get('kind', ''):<8} {row.get('cost', 0):>4}  {row.get('job') or ''}")
 
 
 def cmd_ocr(a):
@@ -105,6 +124,11 @@ def main(argv=None):
     s = sub.add_parser("login", help="保存访问令牌到 ~/.img2ppt/token")
     s.add_argument("token", nargs="?", help="令牌；不传则从标准输入读")
     s.set_defaults(func=cmd_login)
+
+    s = sub.add_parser("quota", help="查看当前账户与剩余额度（联网）")
+    s.add_argument("--api", help="服务端地址（默认 IMG2PPT_API 或 https://img.coolla.cn）")
+    s.add_argument("--token", help="访问令牌（默认 IMG2PPT_TOKEN 或 ~/.img2ppt/token）")
+    s.set_defaults(func=cmd_quota)
 
     s = sub.add_parser("ocr", help="本地识别文字（调试用）")
     s.add_argument("images", nargs="+")

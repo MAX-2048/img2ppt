@@ -27,6 +27,8 @@ description: 把一张图片（海报、宣传页、信息图、PPT 截图）重
 
 用户没有令牌时，让他到 https://img.coolla.cn 用邮箱验证码登录后获取，**不要自己编造或用默认值**。
 
+额度：注册赠送 20 次，每次 `convert` 消耗 1 次；`render` 纯本地不消耗。
+
 ## 命令
 
 ```bash
@@ -39,9 +41,14 @@ img2ppt convert page1.png page2.png page3.png -o out/deck.pptx
 # 只看识别结果（排查文字没对上时用）
 img2ppt ocr page1.png --print
 
+# 查看账户与剩余额度（每次 convert 消耗 1 次）
+img2ppt quota
+
 # 已经有场景文件时纯本地渲染（不联网、不花令牌）
 img2ppt render out/skill/page1/scene.yaml -o out/deck.pptx
 ```
+
+每次 `convert` 成功后会打印"剩余额度 N 次"，不需要额外查询。
 
 常用参数：
 
@@ -75,6 +82,7 @@ img2ppt render out/skill/page1/scene.yaml -o out/deck.pptx
 |---|---|
 | 提示"缺少访问令牌" | 让用户去网页版获取，或 `img2ppt login <令牌>` |
 | 提示"令牌无效或已过期" | 让用户重新获取，不要重试 |
+| 提示"额度不足" | 告知剩余次数（`img2ppt quota`），让用户到 https://img.coolla.cn 充值；**不要重试** |
 | 提示"连不上服务端" | 网络/沙箱限制。告诉用户可改用网页版上传；**不要反复重试** |
 | 提示"并发已满" | 等几十秒再试一次，最多两次 |
 | 场景版本不匹配 | 让用户升级：`pip install -U img2ppt` |

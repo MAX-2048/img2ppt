@@ -44,6 +44,10 @@ class PlanClient:
                 msg = body.decode("utf-8", "ignore")[:200]
             if e.code == 401:
                 raise ClientError("令牌无效或已过期，请重新获取") from None
+            if e.code == 402:
+                raise ClientError(
+                    f"额度不足（{msg or '余额为 0'}）：请到 https://img.coolla.cn 充值，"
+                    "或运行 `img2ppt quota` 查看余额") from None
             if e.code == 429:
                 raise ClientError(f"服务器忙：{msg or '并发已满，请稍后再试'}") from None
             raise ClientError(f"服务端返回 {e.code}：{msg}") from None
@@ -57,6 +61,11 @@ class PlanClient:
         if status not in (200, 201, 202):
             raise ClientError(f"服务端返回 {status}：{body.decode('utf-8', 'ignore')[:200]}")
         return json.loads(body or b"{}")
+
+    # ---------------------------------------------------------- 账户
+    def me(self):
+        """当前账户与额度：{user, balance, used_total, usage}。"""
+        return self._json("GET", "/v1/me")
 
     # ---------------------------------------------------------- 计划
     def plan(self, image_path, ocr=None, scale=2):

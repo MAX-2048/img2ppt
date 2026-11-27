@@ -7,8 +7,6 @@
 ## 安装
 
 ```bash
-pip install img2ppt
-# 需要本机识别文字时（推荐，能省掉服务端 60% 以上的时间）
 pip install rapidocr-onnxruntime
 ```
 

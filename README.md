@@ -27,7 +27,7 @@ img2ppt convert p1.png p2.png p3.png -o deck.pptx
 # 已有场景时纯本地重渲染（不联网）
 img2ppt render out/skill/poster/scene.yaml -o poster.pptx
 
-# 查看剩余额度（每次 convert 消耗 1 次，注册赠送 20 次）
+# 查看剩余积分（每次 convert 消耗 10 积分，注册赠送 100 积分）
 img2ppt quota
 ```
 

@@ -46,8 +46,8 @@ class PlanClient:
                 raise ClientError("令牌无效或已过期，请重新获取") from None
             if e.code == 402:
                 raise ClientError(
-                    f"额度不足（{msg or '余额为 0'}）：请到 https://img.coolla.cn 充值，"
-                    "或运行 `img2ppt quota` 查看余额") from None
+                    f"{msg or '积分不足'}（请到 https://img.coolla.cn 充值，"
+                    "或运行 `img2ppt quota` 查看余额）") from None
             if e.code == 429:
                 raise ClientError(f"服务器忙：{msg or '并发已满，请稍后再试'}") from None
             raise ClientError(f"服务端返回 {e.code}：{msg}") from None

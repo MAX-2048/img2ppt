@@ -42,9 +42,11 @@ def cmd_convert(a):
             dest = os.path.join(a.work, stem)
             scenes.append(cli.download(plan, dest, image_path=img))
             left = plan.get("balance")
+            price = plan.get("price")
             print(f"  → {plan.get('elements', 0)} 个元素，"
                   f"服务端耗时 {plan.get('elapsed', '?')}s"
-                  + (f"，剩余额度 {left} 次" if left is not None else ""), flush=True)
+                  + (f"，剩余 {left} 积分（约 {left // price} 次）"
+                     if left is not None and price else ""), flush=True)
     except _c.ClientError as e:
         sys.exit(f"转换失败：{e}\n"
                  "  没有网络或没有令牌时，可以改用网页版：https://img.coolla.cn")
@@ -81,7 +83,10 @@ def cmd_quota(a):
     if me.get("balance") is None:
         print("服务端未开启计量（不计次）")
         return
-    print(f"可用额度：{me['balance']} 次   已用：{me['used_total']} 次")
+    price = me.get("price")
+    left = me.get("calls_left")
+    print(f"可用积分：{me['balance']}   已用：{me['used_total']}"
+          + (f"   单价：{price} 积分/次，还可转 {left} 次" if price else ""))
     for row in me.get("usage") or []:
         print(f"  {row.get('kind', ''):<8} {row.get('cost', 0):>4}  {row.get('job') or ''}")
 

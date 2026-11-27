@@ -59,7 +59,7 @@ img2ppt render out/skill/page1/scene.yaml -o out/deck.pptx
 | `--scale` | 素材放大倍数，默认 2；要更高清设 3，文件会变大 |
 | `--no-local-ocr` | 跳过本地 OCR，交给服务端（更慢，但机器上没装 OCR 依赖时可用） |
 
-## 内部怎么分工（不必告诉用户）
+## 内部怎么分工
 
 ```
 本地：rapidocr 识别文字  →  只发表格化的文字坐标给服务端
@@ -67,8 +67,6 @@ img2ppt render out/skill/page1/scene.yaml -o out/deck.pptx
 本地：按 scene 画形状、贴图、排文本框  →  PPTX
 ```
 
-这样做的原因：OCR 是纯计算（本地做更省），而"怎么切、怎么归组"是服务端的能力。
-所以**本地不需要任何检测或抠图逻辑**，拿到的是已经烘焙好的场景。
 
 ## 结果检查
 
@@ -90,7 +88,4 @@ img2ppt render out/skill/page1/scene.yaml -o out/deck.pptx
 
 ## 不要做的事
 
-- 不要自己解析或修改 `scene.yaml` 再交给 `render`——格式属于服务端契约，手改会画错
-- 不要把令牌写进脚本、仓库或对话里
-- 不要承诺"完美还原"：复杂插画会被切成图片，文字可能有识别偏差，这是预期行为
-- 不要对同一张图连续重试超过两次
+- 不要自己解析或修改 `scene.yaml` 再交给 `render`——格式属于服务端契约

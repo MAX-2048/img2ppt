@@ -7,8 +7,12 @@
 ## 安装
 
 ```bash
-pip install rapidocr-onnxruntime
+git clone https://github.com/MAX-2048/img2ppt.git
+cd img2ppt
+pip install .
 ```
+
+> 尚未发布到 PyPI。`pip install img2ppt` 装到的是另一个同名项目（Windows 专用，要求 Python ≥3.12），请勿使用，否则命令行为完全对不上。
 
 ## 使用
 
@@ -41,7 +45,7 @@ img2ppt quota
 
 ## 环境要求
 
-- Python 3.10+
+- Python 3.10 – 3.13（不支持 3.14 及以上）
 
 
 ## 许可证

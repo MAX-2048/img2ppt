@@ -17,6 +17,22 @@ description: 把一张图片（海报、宣传页、信息图、PPT 截图）重
 
 不适合：图片本身就是最终交付物（直接插入图片即可）、或者用户只要 PNG/PDF。
 
+## 前置：Python 版本与安装
+
+只支持 **Python 3.10 – 3.13**。低于 3.10 或 3.14 及以上都不支持（依赖不兼容），动手前先确认：
+
+```bash
+python3 --version
+```
+
+版本不在范围内时，先用 pyenv/conda 装一个 3.12，再在技能目录（本文件所在目录）内本地安装：
+
+```bash
+pip install .
+```
+
+**注意**：本项目尚未发布到 PyPI，不要执行 `pip install img2ppt`——PyPI 上的同名包属于另一个项目（Windows 专用，要求 Python ≥3.12），装错会导致命令行为完全对不上。
+
 ## 前置：访问令牌
 
 需要用户的令牌，三种方式任选：
@@ -83,7 +99,7 @@ img2ppt render out/skill/page1/scene.yaml -o out/deck.pptx
 | 提示"积分不足" | 告知剩余积分（`img2ppt quota`），让用户到 https://img.coolla.cn 充值；**不要重试** |
 | 提示"连不上服务端" | 网络/沙箱限制。告诉用户可改用网页版上传；**不要反复重试** |
 | 提示"并发已满" | 等几十秒再试一次，最多两次 |
-| 场景版本不匹配 | 让用户升级：`pip install -U img2ppt` |
+| 场景版本不匹配 | 让用户更新技能目录后执行 `pip install -U .`；**不要**执行 `pip install -U img2ppt`（那是另一个项目） |
 | OCR 装了但很慢 | 大图可先缩放；或 `--no-local-ocr` 交给服务端 |
 
 ## 不要做的事
